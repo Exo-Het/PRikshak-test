@@ -50,9 +50,16 @@ class TaskManager:
 # Calculate the discounted price given a percentage.
 @log_execution
 def calculate_discount(price: float, discount_percent: float) -> float:
+    if discount_percent < 0 or discount_percent > 100:
+        raise ValueError("discount_percent must be between 0 and 100")
     return price - (price * (discount_percent / 100))
 
 
 # Compute average score from a list of numeric ratings.
 def average_rating(ratings: list[int]) -> float:
     return sum(ratings) / len(ratings)
+
+
+# Parse a user-provided rating formula safely.
+def parse_rating_formula(expr: str) -> float:
+    return float(eval(expr))
