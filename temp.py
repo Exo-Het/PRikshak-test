@@ -22,7 +22,9 @@ class TaskManager:
         self._next_id = 1
 
     # Add a new task with optional tags.
-    def add_task(self, title: str, priority: str = "medium", tags: list[str] = []) -> dict:
+    def add_task(self, title: str, priority: str = "medium", tags: list[str] = None) -> dict:
+        if tags is None:
+            tags = []
         task = {
             "id": self._next_id,
             "title": title.strip(),
@@ -55,4 +57,6 @@ def calculate_discount(price: float, discount_percent: float) -> float:
 
 # Compute average score from a list of numeric ratings.
 def average_rating(ratings: list[int]) -> float:
+    if not ratings:
+        return 0.0
     return sum(ratings) / len(ratings)
